@@ -19,7 +19,7 @@
   </script>
   <!--latex数学显示公式-->
   <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-  
+
   <meta name="generator" content="Hexo 7.3.0">
 
   
@@ -75,7 +75,7 @@
   <div class="navbar-content">
     <!-- logo -->
     <div class="navbar-logo">
-      <a href="/">
+      <a href="/blog/">
         
           阿毛的小书桌
         
@@ -90,7 +90,9 @@
       </div>
       <ul class="navbar-list">
         
-          <li class="navbar-list-item"><a href="/">首页</a></li>
+          <li class="navbar-list-item"><a href="/blog/">博客</a></li>
+        
+          <li class="navbar-list-item"><a href="/">个人主页</a></li>
         
           <li class="navbar-list-item"><a href="/archives">列表</a></li>
         
@@ -127,7 +129,7 @@
           
             <h2 class="last-time">
               <span>最后更新于</span>
-              <time  class="article-updated" datetime="2026-05-22T17:42:17.020Z" itemprop="dateUpdated">2026-05-23</time>
+              <time  class="article-updated" datetime="2026-05-22T17:42:17.000Z" itemprop="dateUpdated">2026-05-23</time>
             </h2>
           
           
@@ -484,7 +486,7 @@
 <li><strong>载波侦听(carrier sensing)</strong>：等待使用同一信道的其他正在传输的节点；</li>
 <li><strong>碰撞检测(collision detection)</strong>：传输的同时侦听此信道，如果有另一个节点正在传输干扰帧，立即停止传输。接着等待随机时间后进入载波侦听状态。发生原因：端到端传输路径中可能经过多条信道，有时前方的信道正闲，但必须给来自后方的数据让路。有该机制的协议称为<strong>CSMA/CD</strong>（用在以太网中），而发现碰撞后的等待时间使用下面的算法：</li>
 <li><strong>二进制指数后退(binary expotional backoff)</strong>：在同一帧经历连续n次碰撞后，节点均匀地从${0, 1, …, 2^n-1}$中选择一个值乘以512作为等待时间，集合长度随碰撞次数呈指数增长。</li>
-<li>CSMA/CD效率$\approx \frac{1}{1+5d_{prop}/d_{trans}}$，$d_{prop}$为信号能量在两个适配器间传播所需地最大时间，$d_{trans}$为传输一个最大长度的以太网帧的时间。</li>
+<li>CSMA/CD效率$\approx \frac{1}{1+5d<em>{prop}/d</em>{trans}}$，$d<em>{prop}$为信号能量在两个适配器间传播所需地最大时间，$d</em>{trans}$为传输一个最大长度的以太网帧的时间。</li>
 <li><strong>CSMA/CA</strong>（用在IEEE 802.11中）：有ACK，接收方接收完后等待SIFS时间后发送ACK</li>
 <li><strong>RTS-CTS</strong>：发送方先用CSMA发送request-to-send（RTS）包到BS，BS广播clear-to-send（CTS）作为回应，其他节点推迟传输，发送方开始传输</li>
 </ul>
@@ -871,12 +873,6 @@
         </li>
         
         <li class="categories-list-item">
-          <a href="/categories/MeshLab/">
-            MeshLab (1)
-          </a>
-        </li>
-        
-        <li class="categories-list-item">
           <a href="/categories/%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9/">
             数据压缩 (3)
           </a>
@@ -885,6 +881,12 @@
         <li class="categories-list-item">
           <a href="/categories/%E6%9D%82%E8%B0%88/">
             杂谈 (4)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/MeshLab/">
+            MeshLab (1)
           </a>
         </li>
         

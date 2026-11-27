@@ -19,7 +19,7 @@
   </script>
   <!--latex数学显示公式-->
   <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-  
+
   <meta name="generator" content="Hexo 7.3.0">
 
   
@@ -75,7 +75,7 @@
   <div class="navbar-content">
     <!-- logo -->
     <div class="navbar-logo">
-      <a href="/">
+      <a href="/blog/">
         
           阿毛的小书桌
         
@@ -90,7 +90,9 @@
       </div>
       <ul class="navbar-list">
         
-          <li class="navbar-list-item"><a href="/">首页</a></li>
+          <li class="navbar-list-item"><a href="/blog/">博客</a></li>
+        
+          <li class="navbar-list-item"><a href="/">个人主页</a></li>
         
           <li class="navbar-list-item"><a href="/archives">列表</a></li>
         
@@ -163,37 +165,37 @@
 <p>因此重点关注<strong>C++的内存模型、面向对象特性（特别是虚函数机制）、现代C++（C++11及以后）的核心特性</strong>，以及<strong>STL的底层原理</strong>。</p>
 <h3 id="一、-内存管理与指针（绝对重点）"><a href="#一、-内存管理与指针（绝对重点）" class="headerlink" title="一、 内存管理与指针（绝对重点）"></a>一、 内存管理与指针（绝对重点）</h3><p>客户端开发对内存泄漏极为敏感。</p>
 <ul>
-<li style="list-style: none"><input type="checkbox" checked></input> <strong>内存分区：</strong> 清楚堆（Heap）、栈（Stack）、全局/静态存储区、常量区和代码段的区别。</li>
-<li style="list-style: none"><input type="checkbox" checked></input> <strong>指针与引用的本质区别：</strong><ul>
-<li style="list-style: none"><input type="checkbox" checked></input> 引用必须初始化且不可变，底层通过指针实现。</li>
-<li style="list-style: none"><input type="checkbox" checked></input> 指针有自己的内存空间，可以为空，可以重新赋值。</li>
+<li>[x] <strong>内存分区：</strong> 清楚堆（Heap）、栈（Stack）、全局/静态存储区、常量区和代码段的区别。</li>
+<li>[x] <strong>指针与引用的本质区别：</strong><ul>
+<li>[x] 引用必须初始化且不可变，底层通过指针实现。</li>
+<li>[x] 指针有自己的内存空间，可以为空，可以重新赋值。</li>
 </ul>
 </li>
-<li style="list-style: none"><input type="checkbox" checked></input> <strong>危险的指针：</strong> 能够准确区分并说明如何避免<strong>野指针</strong>（未初始化的指针）和<strong>悬空指针</strong>（指向已被释放内存的指针）。</li>
-<li style="list-style: none"><input type="checkbox" checked></input> <strong><code>new</code>/<code>delete</code> 与 <code>malloc</code>/<code>free</code> 的区别：</strong> 前者会调用构造/析构函数，后者只是纯粹分配内存。</li>
+<li>[x] <strong>危险的指针：</strong> 能够准确区分并说明如何避免<strong>野指针</strong>（未初始化的指针）和<strong>悬空指针</strong>（指向已被释放内存的指针）。</li>
+<li>[x] <strong><code>new</code>/<code>delete</code> 与 <code>malloc</code>/<code>free</code> 的区别：</strong> 前者会调用构造/析构函数，后者只是纯粹分配内存。</li>
 </ul>
 <h3 id="二、-面向对象核心机制（面试必问）"><a href="#二、-面向对象核心机制（面试必问）" class="headerlink" title="二、 面向对象核心机制（面试必问）"></a>二、 面向对象核心机制（面试必问）</h3><p>不要只记概念，一定要懂底层的实现原理。</p>
 <ul>
-<li style="list-style: none"><input type="checkbox" checked></input> <strong>多态的底层实现（虚表与虚指针）：</strong><ul>
-<li style="list-style: none"><input type="checkbox" checked></input> 知道包含虚函数的类会生成虚函数表（vtable）。</li>
-<li style="list-style: none"><input type="checkbox" checked></input> 对象实例中会包含一个指向虚表的指针（vptr）。动态绑定是如何在运行时通过 vptr 查找具体函数的。</li>
+<li>[x] <strong>多态的底层实现（虚表与虚指针）：</strong><ul>
+<li>[x] 知道包含虚函数的类会生成虚函数表（vtable）。</li>
+<li>[x] 对象实例中会包含一个指向虚表的指针（vptr）。动态绑定是如何在运行时通过 vptr 查找具体函数的。</li>
 </ul>
 </li>
-<li style="list-style: none"><input type="checkbox" checked></input> <strong>析构函数必须是虚函数：</strong> 知道为什么基类的析构函数必须加 <code>virtual</code>（防止子类对象被 <code>delete</code> 时只调用基类析构，导致子类成员内存泄漏）。</li>
-<li style="list-style: none"><input type="checkbox" checked></input> <strong>重写（Override）、重载（Overload）、隐藏（Hide）：</strong> 熟练区分这三个极易混淆的概念。</li>
-<li style="list-style: none"><input type="checkbox" checked></input> <strong>RAII（资源获取即初始化）：</strong> C++ 最核心的资源管理思想，利用栈对象的生命周期管理资源（如锁、堆内存、文件句柄）。</li>
+<li>[x] <strong>析构函数必须是虚函数：</strong> 知道为什么基类的析构函数必须加 <code>virtual</code>（防止子类对象被 <code>delete</code> 时只调用基类析构，导致子类成员内存泄漏）。</li>
+<li>[x] <strong>重写（Override）、重载（Overload）、隐藏（Hide）：</strong> 熟练区分这三个极易混淆的概念。</li>
+<li>[x] <strong>RAII（资源获取即初始化）：</strong> C++ 最核心的资源管理思想，利用栈对象的生命周期管理资源（如锁、堆内存、文件句柄）。</li>
 </ul>
 <h3 id="三、-现代-C-特性（C-11-14）"><a href="#三、-现代-C-特性（C-11-14）" class="headerlink" title="三、 现代 C++ 特性（C++11/14）"></a>三、 现代 C++ 特性（C++11/14）</h3><p>现代项目基本都在使用现代 C++。</p>
 <ul>
-<li style="list-style: none"><input type="checkbox" checked></input> <strong>智能指针（重中之重）：</strong><ul>
-<li style="list-style: none"><input type="checkbox" checked></input> <code>std::unique_ptr</code>：独占所有权，不可复制，只能移动（<code>std::move</code>）。</li>
-<li style="list-style: none"><input type="checkbox" checked></input> <code>std::shared_ptr</code>：共享所有权，基于引用计数。</li>
-<li style="list-style: none"><input type="checkbox" checked></input> <code>std::weak_ptr</code>：解决 <code>shared_ptr</code> 的循环引用问题，不增加引用计数。</li>
+<li>[x] <strong>智能指针（重中之重）：</strong><ul>
+<li>[x] <code>std::unique_ptr</code>：独占所有权，不可复制，只能移动（<code>std::move</code>）。</li>
+<li>[x] <code>std::shared_ptr</code>：共享所有权，基于引用计数。</li>
+<li>[x] <code>std::weak_ptr</code>：解决 <code>shared_ptr</code> 的循环引用问题，不增加引用计数。</li>
 </ul>
 </li>
-<li style="list-style: none"><input type="checkbox" checked></input> <strong>右值引用与移动语义：</strong> 理解 <code>std::move</code> 并不真正移动数据，而是将左值强制转换为右值引用，从而触发类的移动构造函数，避免深拷贝。</li>
-<li style="list-style: none"><input type="checkbox" checked></input> <strong>Lambda 表达式：</strong> 在客户端开发中常用于异步回调，掌握按值捕获 <code>[=]</code> 和按引用捕获 <code>[&amp;]</code> 的生命周期陷阱。</li>
-<li style="list-style: none"><input type="checkbox" checked></input> <strong><code>auto</code> 与 <code>nullptr</code>：</strong> 知道 <code>nullptr</code> 如何解决 <code>NULL</code>（本质是整型 0）带来的重载二义性问题。</li>
+<li>[x] <strong>右值引用与移动语义：</strong> 理解 <code>std::move</code> 并不真正移动数据，而是将左值强制转换为右值引用，从而触发类的移动构造函数，避免深拷贝。</li>
+<li>[x] <strong>Lambda 表达式：</strong> 在客户端开发中常用于异步回调，掌握按值捕获 <code>[=]</code> 和按引用捕获 <code>[&amp;]</code> 的生命周期陷阱。</li>
+<li>[x] <strong><code>auto</code> 与 <code>nullptr</code>：</strong> 知道 <code>nullptr</code> 如何解决 <code>NULL</code>（本质是整型 0）带来的重载二义性问题。</li>
 </ul>
 <h3 id="四、-STL-底层原理"><a href="#四、-STL-底层原理" class="headerlink" title="四、 STL 底层原理"></a>四、 STL 底层原理</h3><p>STL背后的发生的事情。</p>
 <div class="table-container">
@@ -241,11 +243,11 @@
 </div>
 <h3 id="五、-客户端特定加分项"><a href="#五、-客户端特定加分项" class="headerlink" title="五、 客户端特定加分项"></a>五、 客户端特定加分项</h3><p>结合客户端的业务场景，你可以有针对性地准备以下内容：</p>
 <ul>
-<li style="list-style: none"><input type="checkbox" checked></input> <strong>多线程基础知识：</strong> 了解 <code>std::thread</code>、互斥锁 <code>std::mutex</code>、条件变量 <code>std::condition_variable</code>。</li>
-<li style="list-style: none"><input type="checkbox"></input> <strong>线程模型意识：</strong> 客户端通常有“UI 线程不可阻塞”的铁律。耗时操作（网络请求、复杂计算）必须放在工作线程，然后将结果抛回主线程更新 UI。</li>
-<li style="list-style: none"><input type="checkbox"></input> <strong>经典设计模式：</strong><ul>
-<li style="list-style: none"><input type="checkbox" checked></input> <strong>单例模式（Singleton）：</strong> 知道如何写一个线程安全的单例（C++11 中局部静态变量自带线程安全，即 Meyers’ Singleton）。</li>
-<li style="list-style: none"><input type="checkbox"></input> <strong>观察者模式（Observer）：</strong> 客户端事件分发和响应机制的核心。</li>
+<li>[x] <strong>多线程基础知识：</strong> 了解 <code>std::thread</code>、互斥锁 <code>std::mutex</code>、条件变量 <code>std::condition_variable</code>。</li>
+<li>[ ] <strong>线程模型意识：</strong> 客户端通常有“UI 线程不可阻塞”的铁律。耗时操作（网络请求、复杂计算）必须放在工作线程，然后将结果抛回主线程更新 UI。</li>
+<li>[ ] <strong>经典设计模式：</strong><ul>
+<li>[x] <strong>单例模式（Singleton）：</strong> 知道如何写一个线程安全的单例（C++11 中局部静态变量自带线程安全，即 Meyers’ Singleton）。</li>
+<li>[ ] <strong>观察者模式（Observer）：</strong> 客户端事件分发和响应机制的核心。</li>
 </ul>
 </li>
 </ul>
@@ -899,12 +901,6 @@
         </li>
         
         <li class="categories-list-item">
-          <a href="/categories/MeshLab/">
-            MeshLab (1)
-          </a>
-        </li>
-        
-        <li class="categories-list-item">
           <a href="/categories/%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9/">
             数据压缩 (3)
           </a>
@@ -913,6 +909,12 @@
         <li class="categories-list-item">
           <a href="/categories/%E6%9D%82%E8%B0%88/">
             杂谈 (4)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/MeshLab/">
+            MeshLab (1)
           </a>
         </li>
         

@@ -19,7 +19,7 @@
   </script>
   <!--latex数学显示公式-->
   <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-  
+
   <meta name="generator" content="Hexo 7.3.0">
 
   
@@ -75,7 +75,7 @@
   <div class="navbar-content">
     <!-- logo -->
     <div class="navbar-logo">
-      <a href="/">
+      <a href="/blog/">
         
           阿毛的小书桌
         
@@ -90,7 +90,9 @@
       </div>
       <ul class="navbar-list">
         
-          <li class="navbar-list-item"><a href="/">首页</a></li>
+          <li class="navbar-list-item"><a href="/blog/">博客</a></li>
+        
+          <li class="navbar-list-item"><a href="/">个人主页</a></li>
         
           <li class="navbar-list-item"><a href="/archives">列表</a></li>
         
@@ -244,12 +246,12 @@
 <p>Rotary position embeddings (RoPE, used by most LMs now): rotate every 2 dimensions of a vector at difference frequencies according to the dimension. It promises the embeddings to be invariant in absolute positions and the inner products to be invariant in relative position.</p>
 <p>A lot of these embeddings can work, such as propotinal RoPE of Gemma 4.</p>
 <p>Details shown in <a href="https://amaolearning.github.io/posts/8947/#2-5-现代LLM框架">blog</a>.</p>
-<h3 id="3-6-Hyperparameters"><a href="#3-6-Hyperparameters" class="headerlink" title="3.6 Hyperparameters"></a>3.6 Hyperparameters</h3><p><strong>Feedforward - model dimension ratio</strong>: for ReGLU, what’s out dimension of $W_1$ or the internal hidden dimension of FFN ($d_{ff}$), and out dimension of $W_2$ or the main stream dimension ($d_{model}$)?</p>
+<h3 id="3-6-Hyperparameters"><a href="#3-6-Hyperparameters" class="headerlink" title="3.6 Hyperparameters"></a>3.6 Hyperparameters</h3><p><strong>Feedforward - model dimension ratio</strong>: for ReGLU, what’s out dimension of $W<em>1$ or the internal hidden dimension of FFN ($d</em>{ff}$), and out dimension of $W<em>2$ or the main stream dimension ($d</em>{model}$)?</p>
 <pre><code>$$d_&#123;ff&#125;=4d_&#123;model&#125;$$
 </code></pre><p>except for:</p>
 <ul>
-<li>GLU variants: scale down by 2/3 hence $d_{ff}=\frac{8}{3}d_{model}$. Mistral-7B uses 3.5 instead.</li>
-<li>T5: $d_{ff}=65536,\;d_{model}=1024$ since they state accelerators are most efficient for matrix multiplications in FFN. But in T5 v1.1 it’s 2.5 and Gemma 2 it’s 8x while in Gemma 3/4 it’s 4x.</li>
+<li>GLU variants: scale down by 2/3 hence $d<em>{ff}=\frac{8}{3}d</em>{model}$. Mistral-7B uses 3.5 instead.</li>
+<li>T5: $d<em>{ff}=65536,\;d</em>{model}=1024$ since they state accelerators are most efficient for matrix multiplications in FFN. But in T5 v1.1 it’s 2.5 and Gemma 2 it’s 8x while in Gemma 3/4 it’s 4x.</li>
 </ul>
 <p><strong>Head_dim * num_heads - model-dim radio</strong>: since multi-head self-attention is released,</p>
 <pre><code>$$d_&#123;head&#125; * num_heads = d_&#123;model&#125;$$
@@ -333,7 +335,7 @@
 <div class="admonition note"><p class="admonition-title">A mystery of matrix
 </p><ul>
 <li>Tiling is most efficient with a size of 16 or 32 because of coalescing limit of cache lines.</li>
-<li>Periodic behavior exists in efficiency when the matrix size goes up because the tile account amplifies in a burst other than step by step (e.g. $\frac{1792}{256}\times\frac{1792}{128}=7\times 14=98$, $\lceil\frac{1793}{256}\rceil\times\lceil\frac{1793}{128}\rceil=8\times 15=120$. If using A100 of 108 SMs, this means there are most of SMs stay idle because the workload isn’t balanced.)</li>
+<li>Periodic behavior exists in efficiency when the matrix size goes up because the tile account amplifies in a burst other than step by step (e.g. $\frac{1792}{256}\times\frac{1792}{128}=7\times 14=98$, $\lceil\frac{1793}{256}\rceil\times\lceil\frac{1793}{128}\rceil=8\times 15=120$. If using A100 of 108 SMs, this means there are most of SMs stay idle because the workload isn't balanced.)</li>
 </ul>
 </div>
 
@@ -485,8 +487,8 @@
 <li><em>Batch size</em>: there is a critical batch size, smaller than which we have a perfect scaling, while larger than which it’s an ineffective scaling. It seems that smaller the target loss you want, larger the critical batch size we need. We can compute by<ol>
 <li>Pick a target loss and train to get the steps needed (S) and examples needed (E);</li>
 <li>Sweep over batches;</li>
-<li>The curve follows roughly $\frac{S}{S_{min}-1}=(\frac{E}{E_{min}-1)^{-1};</li>
-<li>$B_{crit}=\frac{E_{min}}{S_{min}}$ (McCandlish et al 2018, OpenAI).</li>
+<li>The curve follows roughly $\frac{S}{S<em>{min}-1}=(\frac{E}{E</em>{min}-1)^{-1};</li>
+<li>$B<em>{crit}=\frac{E</em>{min}}{S_{min}}$ (McCandlish et al 2018, OpenAI).</li>
 </ol>
 </li>
 <li><em>Learning rates</em>: wider the model is, smaller the learning rate, usually as a function of 1 / width (Yang et al 2022);</li>
@@ -497,7 +499,7 @@
 
 <p><strong>Key takeaways</strong>: because of the belief on scaling laws, we must do a few smaller experiments to predict the possible gap between hyperparameters, and choose the optimal based on the scaling law prediction, such as optimizer choice, model depth and architecture choice, etc.</p>
 <p><strong>Model / Dataset Size</strong>: here are joint data-model scaling laws, from Rosenfeld+ et al 2020, <script type="math/tex">Error=n^{-\alpha}+m^{-\beta}+C</script> and from Kaplan+ et al 2020, <script type="math/tex">Error=[m^{-\alpha}+n^{-1}]^\beta</script>.</p>
-<p>Kaplan claims: $N_{opt}=C^{0.73}, D_{opt}=C^{0.27}$, so tokens per param decreases with C.</p>
+<p>Kaplan claims: $N<em>{opt}=C^{0.73}, D</em>{opt}=C^{0.27}$, so tokens per param decreases with C.</p>
 <p>However, Chinchilla (Hoffman et al 2022) argues the fit is quite off and the multiplier should be about 20. It has 3 methods with different assumptions.</p>
 <ol>
 <li><em>Minimum over runs</em>: the envelope of minimal loss per FLOP over the union of all training curves is a power law. A bit tricky because the definition of a envelope is ambiguous;</li>
@@ -522,7 +524,7 @@
 <p><em>MLP</em> (bf16)</p>
 <ol>
 <li>Read $X$ (B x T x D) from HBM: <code>bytes += 2*B*T*D</code>;</li>
-<li>Read $W_{up}$ (D x F), $W_{gate}$ (D x F), $W_{down}$ (F x D) from HBM: <code>bytes += 3*2*D*F</code>;</li>
+<li>Read $W<em>{up}$ (D x F), $W</em>{gate}$ (D x F), $W_{down}$ (F x D) from HBM: <code>bytes += 3*2*D*F</code>;</li>
 <li>Compute $U=X @ W_{up}$: <code>flops += 2*B*T*D*F</code>;</li>
 <li>Write $U$ (B x T x F) to HBM: <code>bytes += 2*B*T*F</code>;</li>
 <li>Compute $G=X @ W_{gate}$: <code>flops += 2*B*T*D*F</code>;</li>
@@ -911,12 +913,6 @@
         </li>
         
         <li class="categories-list-item">
-          <a href="/categories/MeshLab/">
-            MeshLab (1)
-          </a>
-        </li>
-        
-        <li class="categories-list-item">
           <a href="/categories/%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9/">
             数据压缩 (3)
           </a>
@@ -925,6 +921,12 @@
         <li class="categories-list-item">
           <a href="/categories/%E6%9D%82%E8%B0%88/">
             杂谈 (4)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/MeshLab/">
+            MeshLab (1)
           </a>
         </li>
         

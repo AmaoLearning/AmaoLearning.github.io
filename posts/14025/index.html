@@ -19,7 +19,7 @@
   </script>
   <!--latex数学显示公式-->
   <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-  
+
   <meta name="generator" content="Hexo 7.3.0">
 
   
@@ -75,7 +75,7 @@
   <div class="navbar-content">
     <!-- logo -->
     <div class="navbar-logo">
-      <a href="/">
+      <a href="/blog/">
         
           阿毛的小书桌
         
@@ -90,7 +90,9 @@
       </div>
       <ul class="navbar-list">
         
-          <li class="navbar-list-item"><a href="/">首页</a></li>
+          <li class="navbar-list-item"><a href="/blog/">博客</a></li>
+        
+          <li class="navbar-list-item"><a href="/">个人主页</a></li>
         
           <li class="navbar-list-item"><a href="/archives">列表</a></li>
         
@@ -127,7 +129,7 @@
           
             <h2 class="last-time">
               <span>最后更新于</span>
-              <time  class="article-updated" datetime="2025-11-28T09:13:31.800Z" itemprop="dateUpdated">2025-11-28</time>
+              <time  class="article-updated" datetime="2025-11-28T09:13:31.000Z" itemprop="dateUpdated">2025-11-28</time>
             </h2>
           
           
@@ -221,7 +223,7 @@
 <script type="math/tex; mode=display">\begin{equation} G_{u,v}= \frac{1}{4}\alpha(u)\alpha(v)\sum_{x=0}^7\sum_{y=0}^7g_{x,y}\cos[\frac{(2x+1)u\pi}{16}]\cos[\frac{(2y+1)v\pi}{16}] \end{equation}</script><p>上式中，</p>
 <ul>
 <li>$u,v$分别为水平、竖直方向的空间频率，范围为$[0, 8)$。</li>
-<li>$\begin{aligned}\alpha(u)=\begin{cases}\frac{1}{\sqrt{2}} &amp;if\;u=0 \\ 1 &amp;otherwise \end{cases}\end{aligned}$，用于将变换正交化。</li>
+<li>$\begin{aligned}\alpha(u)=\begin{cases}\frac{1}{\sqrt{2}} &amp;if\;u=0 \ 1 &amp;otherwise \end{cases}\end{aligned}$，用于将变换正交化。</li>
 <li>$g_{x,y}$为该坐标的像素值。</li>
 <li>$G_{u,v}$即该坐标的DCT系数。</li>
 </ul>
@@ -234,10 +236,10 @@
 <p>可以看到左上角的低频分量、尤其是直流分量（坐标（0，0））相较右下角的高频分量的DCT系数大很多，这意味着大部分信息其实为低频信息，我们将会在量化步骤中除去人眼难以察觉的高频分量。</p>
 <p>此外，DCT计算会暂时性地增大数据存储空间，因为原本的8-bit信息被扩张为表示浮点数的11或更多bit（通常为16-bit）。这一点通常不被重视，因为在同一时间内通常只有图片的一小部分被进行DCT。</p>
 <div class="admonition info"><p class="admonition-title">离散余弦变换的拓展理解
-</p><p>离散傅里叶变换(DFT)系数的一维公式：<br>
+</p><p>离散傅里叶变换(DFT)系数的一维公式：
 $$ \begin{aligned} \hat{x}[k] =\sum_{n=0}^{N-1}x[n]e^{-j\frac{2\pi}{N}nk} =\sum_{n=0}^{N-1}x[n]\cos(\frac{2\pi}{N}nk)-j\sin(\frac{2\pi}{N}nk) \end{aligned} $$</p>
-<p>DCT的一维公式：<br>
-$$ F_k=\sum_{n=0}^{N-1}f_n\cos(\frac{\pi k(z+\frac{1}{2})}{N}) \<br>
+<p>DCT的一维公式：
+$$ F_k=\sum_{n=0}^{N-1}f_n\cos(\frac{\pi k(z+\frac{1}{2})}{N}) \
 f_n = \sum_{n=0}^{N-1}x[n]\cos(\frac{\pi k(z+\frac{1}{2})}{N})$$</p>
 <p>通过比较公式我们可以发现，DCT的信号周期约为DFT的两倍，且经过了半整数的采样位移，并且默认源函数为实偶函数，因此结果中只有余弦项。</p>
 </div>
@@ -321,7 +323,7 @@ f_n = \sum_{n=0}^{N-1}x[n]\cos(\frac{\pi k(z+\frac{1}{2})}{N})$$</p>
       <figcaption>亮度的AC系数表（节选）</figcaption>
     </figure>
   
-<p>此外baseline JPEG还可以支持<code>渐进(progressive)</code>编码，渐进编码一次性对所有块中位置相似的一批系数进行编码（称为扫描），然后对下一批所有块的系数进行编码，依此类推。例如，如果将图像分成 N 个 8×8 块$B_0,B_1,…,B_{N-1}$，然后在第一次扫描中采用 3 扫描逐行编码对直流分量$B_i(0,0)$进行编码，在第二次扫描中可以对更多AC分量进行编码，如$B_i(0,1)$到$B_i(1,1)$，则编码顺序为：$B_0(0,1),B_0(1,0),B_0(1,1),B_1(0,1),B_1(1,0),…,B_{N-1}(2,0),B_{N-1}(1,1)$，接着继续后面的扫描。基线渐进式JPEG 编码通常比基线顺序式JPEG 提供更好的压缩率，因为它能够在每次“扫描”或“通过”（包括相似位置的系数）时使用针对不同频率量身定制的不同霍夫曼表，尽管差异不是太大。</p>
+<p>此外baseline JPEG还可以支持<code>渐进(progressive)</code>编码，渐进编码一次性对所有块中位置相似的一批系数进行编码（称为扫描），然后对下一批所有块的系数进行编码，依此类推。例如，如果将图像分成 N 个 8×8 块$B<em>0,B_1,…,B</em>{N-1}$，然后在第一次扫描中采用 3 扫描逐行编码对直流分量$B<em>i(0,0)$进行编码，在第二次扫描中可以对更多AC分量进行编码，如$B_i(0,1)$到$B_i(1,1)$，则编码顺序为：$B_0(0,1),B_0(1,0),B_0(1,1),B_1(0,1),B_1(1,0),…,B</em>{N-1}(2,0),B_{N-1}(1,1)$，接着继续后面的扫描。基线渐进式JPEG 编码通常比基线顺序式JPEG 提供更好的压缩率，因为它能够在每次“扫描”或“通过”（包括相似位置的系数）时使用针对不同频率量身定制的不同霍夫曼表，尽管差异不是太大。</p>
 <div class="admonition info"><p class="admonition-title">关于哈夫曼编码的拓展知识
 </p><p>根据<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Shannon%27s_source_coding_theorem">香农的信源编码理论</a>，给定分布的香农熵就是理论上表示该分布中所有符号的最少bit数，在下面的表中可以看出哈夫曼编码的bit期望非常接近其香农熵。JPEG中哈夫曼编码表构建的具体细节可看<a target="_blank" rel="noopener" href="https://www.w3.org/Graphics/JPEG/itu-t81.pdf">专利书</a>，内容有点复杂，看不懂了(Q w Q)。</p>
 </div>
@@ -690,12 +692,6 @@ f_n = \sum_{n=0}^{N-1}x[n]\cos(\frac{\pi k(z+\frac{1}{2})}{N})$$</p>
         </li>
         
         <li class="categories-list-item">
-          <a href="/categories/MeshLab/">
-            MeshLab (1)
-          </a>
-        </li>
-        
-        <li class="categories-list-item">
           <a href="/categories/%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9/">
             数据压缩 (3)
           </a>
@@ -704,6 +700,12 @@ f_n = \sum_{n=0}^{N-1}x[n]\cos(\frac{\pi k(z+\frac{1}{2})}{N})$$</p>
         <li class="categories-list-item">
           <a href="/categories/%E6%9D%82%E8%B0%88/">
             杂谈 (4)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/MeshLab/">
+            MeshLab (1)
           </a>
         </li>
         

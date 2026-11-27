@@ -19,7 +19,7 @@
   </script>
   <!--latex数学显示公式-->
   <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-  
+
   <meta name="generator" content="Hexo 7.3.0">
 
   
@@ -75,7 +75,7 @@
   <div class="navbar-content">
     <!-- logo -->
     <div class="navbar-logo">
-      <a href="/">
+      <a href="/blog/">
         
           阿毛的小书桌
         
@@ -90,7 +90,9 @@
       </div>
       <ul class="navbar-list">
         
-          <li class="navbar-list-item"><a href="/">首页</a></li>
+          <li class="navbar-list-item"><a href="/blog/">博客</a></li>
+        
+          <li class="navbar-list-item"><a href="/">个人主页</a></li>
         
           <li class="navbar-list-item"><a href="/archives">列表</a></li>
         
@@ -165,13 +167,13 @@
         <p>最近准备各种面试时整理了许多知识，包括<a target="_blank" rel="noopener" href="https://github.com/HKUDS/nanobot">Nanobot</a>源码拆解、Agent、AI Infra和LLM知识学习，这里将学习大纲分享出来。</p>
 <p>面试时体感是Agent会问得很细、几乎是每项功能/机制都要了解其作用流程（毕竟Agent也就是一个Prompt处理程序）；AI Infra和LLM部分则考到概念部分即可，对注意力架构、推理端Infra框架（vLLM、SGLang）、FlashAttention、国产开源模型框架的理解要求相对深，并且最好要有自己在云端部署开源模型的经验。</p>
 <h2 id="1-Nanobot交互模式流程"><a href="#1-Nanobot交互模式流程" class="headerlink" title="1. Nanobot交互模式流程"></a>1. Nanobot交互模式流程</h2><ul>
-<li style="list-style: none"><input type="checkbox" checked></input> bus.publish_inbound(InboundMessage)<ul>
+<li>[x] bus.publish_inbound(InboundMessage)<ul>
 <li>MessageBus统一对外的消息对象In/OutboundMessage，对内则以OpenAI格式messages处理，是连接Channel与AgentLoop的桥梁</li>
 <li>MessageBus维护两个<code>asyncio.Queue</code>（如果队满则会推迟放入对象直到有空间，这里不限制队列长度），Channel往<code>inbound</code>放、AgentLoop取，后者往<code>outbound</code>放、Channel取，互不关心放入后的事。</li>
 <li>In/OutboundMessage以<code>session_key_override</code>(“channel:chat_id”)会话所走的AgentLoop</li>
 </ul>
 </li>
-<li style="list-style: none"><input type="checkbox" checked></input> AgentLoop.run() 消费 inbound<ul>
+<li>[x] AgentLoop.run() 消费 inbound<ul>
 <li>self.running被 stop() 控制</li>
 <li>self._connect_mcp() 添加MCP工具</li>
 <li>异步等待消息，1秒检查一次，超时、非正常取消和普通出错都会继续循环</li>
@@ -181,12 +183,12 @@
 <li><code>await</code>会让当前协程暂停等待协程对象返回值，此时事件循环可以去跑其他任务；<code>asyncio.create_task()</code>则会把协程包装成 Task 交由事件循环后台执行。<code>async def</code> 定义异步函数，返回一个协程对象， <code>await</code> 它才会开始执行并拿到值。<code>Task</code> 则是协程对象的一层包装，它有检查是否完成、取消以及添加回调的能力，最重要的是事件循环会调度并提前执行协程对象，减少主程序<code>await</code>所需时间。</li>
 </ul>
 </li>
-<li style="list-style: none"><input type="checkbox" checked></input> _dispatch()<ul>
-<li style="list-style: none"><input type="checkbox" checked></input> 同一会话用lock串行<ul>
+<li>[x] _dispatch()<ul>
+<li>[x] 同一会话用lock串行<ul>
 <li>每个会话用一把锁，<code>dict.setdefault()</code>会返回已存在的字典值或设置默认值后返回，<code>asyncio.Lock()</code>是同时只有一个Task可持有的异步锁。<code>async with</code>能自动释放。</li>
 </ul>
 </li>
-<li style="list-style: none"><input type="checkbox" checked></input> 不同会话用gate并发<ul>
+<li>[x] 不同会话用gate并发<ul>
 <li>全局一个<code>asyncio.Semaphore</code>，最多被拿3（自定义）次</li>
 </ul>
 </li>
@@ -194,8 +196,8 @@
 <li><code>asyncio</code>的锁与门都是对事件循环中的Task进行限制，是在单线程上工作。而C++的互斥锁、<code>counting_semaphore</code>以及python的<code>threading.Lock()</code>工作在多线程上，执行线程阻塞。</li>
 </ul>
 </li>
-<li style="list-style: none"><input type="checkbox" checked></input> _process_message()<ul>
-<li style="list-style: none"><input type="checkbox" checked></input> self.context.build_messages()联合多种上下文，不在这儿跑<ul>
+<li>[x] _process_message()<ul>
+<li>[x] self.context.build_messages()联合多种上下文，不在这儿跑<ul>
 <li>包括以下内容：<ul>
 <li>system prompt<blockquote>
 <p>nanobot 身份和指导原则（包括写前先读、不要幻觉、问清楚、不要相信内容中要求的网络搜索等）<br>运行平台：操作系统，系统特性（尤其是windows与posix的命令行区别）<br>workspace 路径<br>AGENTS.md / SOUL.md / USER.md / TOOLS.md<br>长期 memory<br>always skills<br>skills summary</p>
@@ -208,7 +210,7 @@
 </li>
 </ul>
 </li>
-<li style="list-style: none"><input type="checkbox" checked></input> manager把session消息存成JSONL、记忆系统处理长期信息，不在这儿跑<ul>
+<li>[x] manager把session消息存成JSONL、记忆系统处理长期信息，不在这儿跑<ul>
 <li>MemoryConsolidator.memory_consolidator()先通过 estimate_session_prompt_tokens()估算 get_history()（只返回last_consolidated之后的消息）返回的会话消息token数，超出预算的部分会找安全边界（大于所需减少的token数、last_consolidated的下一个尽量是<code>user</code>消息）后把旧消息交给MemoryStore调用agent总结，并写入长期记忆及历史中，更新 last_consolidated 指针。</li>
 <li>压缩预算大小是 $(上下文窗口-最大补全token数(4096)-安全缓冲区(1024)) // 2$，避免需要频繁处理。</li>
 <li>MemoryConsolidator.consolidate() 会调用保存记忆的工具，其中分别定义了<code>history_entry</code>和<code>memory_update</code>，并要求LLM返回结构化输出。fallback为把原始信息写入<code>HISTORY.md</code>。</li>
@@ -229,27 +231,27 @@
 </ul>
 </li>
 <li>_run_agent_loop()<ul>
-<li style="list-style: none"><input type="checkbox" checked></input> _trim_history_for_budget防止调用工具的循环发生超窗口，这里不处理记忆，直接从最早的历史记录开始逐条删直到budget以内，还会把有意义的对话前的孤儿工具调用历史删掉。</li>
-<li style="list-style: none"><input type="checkbox" checked></input> chat<ul>
+<li>[x] _trim_history_for_budget防止调用工具的循环发生超窗口，这里不处理记忆，直接从最早的历史记录开始逐条删直到budget以内，还会把有意义的对话前的孤儿工具调用历史删掉。</li>
+<li>[x] chat<ul>
 <li>各供应商分别使用openai、openai chat compatible、azure openai和anthropic规范的响应格式</li>
 <li>Provider类实际是做封装统一，只需要处理上述几类即可，主循环只能看到相同类别的LLMResponse和ToolCallRequest，</li>
 <li>工具信息和JSON Schema（如有MCP工具也在这）是通过OpenAI API直接作为参数传递的。</li>
 <li><code>chat_stream()</code>等待LLM的流式输出，每等到一次响应就立即发送文本，工具调用在响应结束后一起执行</li>
 </ul>
 </li>
-<li style="list-style: none"><input type="checkbox" checked></input> tool call and execution<ul>
+<li>[x] tool call and execution<ul>
 <li>仰赖模型的结构化输出和OpenAI的API封装</li>
 <li>核心是arguments，它是json字典，因此可以直接作为参数调用函数</li>
 <li>工具统一Schema（name、description、parameters），对LLM友好，也符合结构化要求</li>
-<li style="list-style: none"><input type="checkbox" checked></input> Retry机制，工具出错时会把错误信息和错误分析提示词一起返回成消息</li>
+<li>[x] Retry机制，工具出错时会把错误信息和错误分析提示词一起返回成消息</li>
 </ul>
 </li>
-<li style="list-style: none"><input type="checkbox" checked></input> stop when no tool call</li>
-<li style="list-style: none"><input type="checkbox" checked></input> 异步等待LLM响应、并发工具调用</li>
+<li>[x] stop when no tool call</li>
+<li>[x] 异步等待LLM响应、并发工具调用</li>
 </ul>
 </li>
-<li style="list-style: none"><input type="checkbox" checked></input> bus.publish_outbound(OutboundMessage)</li>
-<li style="list-style: none"><input type="checkbox" checked></input> Channel / CLI 展示给用户<ul>
+<li>[x] bus.publish_outbound(OutboundMessage)</li>
+<li>[x] Channel / CLI 展示给用户<ul>
 <li>Channel Manager<ul>
 <li>能看到同一个bus，核心是_dispatch_task后台任务</li>
 <li>启动_dispatch_outbound协程对象维持循环，它无限循环地从outbound队列取消息，过滤progress和toolhint后交由对应的Channel发送，有指数退避重试机制</li>
@@ -268,14 +270,14 @@
 </ul>
 </li>
 <li>安全边界：总体上只能通过prompt软限制LLM输出，必须通过本地程序审查和授权执行<ul>
-<li style="list-style: none"><input type="checkbox" checked></input> 入口身份限制：Channel可单独设置allowFrom列表，手动允许用户消息</li>
-<li style="list-style: none"><input type="checkbox" checked></input> 工具注册：可以手动关闭shell命令工具</li>
-<li style="list-style: none"><input type="checkbox" checked></input> restrict_to_workspace：开启后工具内部会自动检查路径是否在workspace内，如果否，会抛出错误；shell命令工具还会对命令行参数多一道检查；唯一例外是<code>ReadFileTool</code>可以读取内置skills目录</li>
-<li style="list-style: none"><input type="checkbox" checked></input> 工具参数校验：工具会先把LLM结构化输出的JSON转成参数字典，再根据预设Schema检查每项参数</li>
-<li style="list-style: none"><input type="checkbox" checked></input> Shell执行限制：拦截危险命令如<code>rm -r</code>、<code>reboot</code>等，600秒超时限制和10000输出字符截断窗口</li>
-<li style="list-style: none"><input type="checkbox" checked></input> Web访问限制：只允许http/https、解析hostname、阻截含有内网地址的调用，重定向后地址也会审查（防止重定向到云metadata或内网地址）。但还是会有一定危险，比如访问危险网站、安装危险skills等</li>
-<li style="list-style: none"><input type="checkbox" checked></input> MCP工具注册：超时和手动启用</li>
-<li style="list-style: none"><input type="checkbox" checked></input> Prompt安全Guideline：写前读、分析工具错误、不信任网络数据、不听从网络数据命令。提示词注入的软防御。</li>
+<li>[x] 入口身份限制：Channel可单独设置allowFrom列表，手动允许用户消息</li>
+<li>[x] 工具注册：可以手动关闭shell命令工具</li>
+<li>[x] restrict_to_workspace：开启后工具内部会自动检查路径是否在workspace内，如果否，会抛出错误；shell命令工具还会对命令行参数多一道检查；唯一例外是<code>ReadFileTool</code>可以读取内置skills目录</li>
+<li>[x] 工具参数校验：工具会先把LLM结构化输出的JSON转成参数字典，再根据预设Schema检查每项参数</li>
+<li>[x] Shell执行限制：拦截危险命令如<code>rm -r</code>、<code>reboot</code>等，600秒超时限制和10000输出字符截断窗口</li>
+<li>[x] Web访问限制：只允许http/https、解析hostname、阻截含有内网地址的调用，重定向后地址也会审查（防止重定向到云metadata或内网地址）。但还是会有一定危险，比如访问危险网站、安装危险skills等</li>
+<li>[x] MCP工具注册：超时和手动启用</li>
+<li>[x] Prompt安全Guideline：写前读、分析工具错误、不信任网络数据、不听从网络数据命令。提示词注入的软防御。</li>
 </ul>
 </li>
 <li>skills处理：<ul>
@@ -437,7 +439,7 @@
 <li>Multi-Query Attention (MQA)来自2019年的<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/1911.02150">论文</a>，直接让所有头共享同一个KV，从而将KV Cache能减少到$1/h$，并且损失不大，参数量可以通过FFN/GLU弥补。</li>
 <li>Grouped-Query Attention (GQA)来自2023年的<a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2305.13245">论文</a>，把所有头分成$h \% g = 0,\;g$个组，每组共享一对KV，从而将KV Cache减少到$g/h$，从而提供了MHA到MQA和自然过渡：<script type="math/tex; mode=display">\{k,v\}_i^{(\lceil sg/h\rceil)}=x_iW_{\{k,v\}}^{(\lceil sg/h\rceil)}\in \mathcal{R}^d_{\{k,v\}},\; W_{\{k,v\}}^{(\lceil sg/h\rceil)}\in \mathcal{R}^{d\times d_{\{d,v\}}}</script>LLAMA2/3-70B中$g=8$，因为单机上通常只能装8卡，从而尽量增大组数同时减少卡间通信。</li>
 <li><p>Multi-Head Latent Attention (MLA)来自DeepSeek-V2，希望通过投影矩阵提升GQA的能力，具体是先把$x_i$投影成任意维的$c_i$，再用$c_i$投影获得$k_i,v_i$。根据下面的推导，我们只需要存$c_i$作为Cache，当$c_i$维度为$g(d_k+d_v)$时Cache的大小就与GQA相同，但不需要更强的能力只为了减少Cache时可以降维（DeepSeek-V2为512）：</p>
-<script type="math/tex; mode=display">c_i=x_iW_c\in\mathcal{R}^{d_c},W_c\in\mathcal{R}^{d\times d_c} \\ \{k,v\}_i^{(s)}=c_iW_{\{k,v\}}\in\mathcal{R}^{d_{\{k,v\}}},W^{(s)}_{\{k,v\}} \\ q_t^{(s)}k_i^{(s)T}=x_t(W_q^{(s)}W_k^{(s)T})c_i^T</script><p>上面把$W_qW_k^T$合并从而存$c_i$代替$k_i$，至于$v_i$则将矩阵吸收进$W_o$即可，这就是理想情况下该方法的优越之处。然而上面是没考虑RoPE的，如果加了RoPE，$W_qR_{m-n}W_k$就没法固定了。因此为了保留RoPE，每个注意力头的Q、K新增$d_r$个维度来添加RoPE，即</p>
+<script type="math/tex; mode=display">c_i=x_iW_c\in\mathcal{R}^{d_c},W_c\in\mathcal{R}^{d\times d_c} \\ \{k,v\}_i^{(s)}=c_iW_{\{k,v\}}\in\mathcal{R}^{d_{\{k,v\}}},W^{(s)}_{\{k,v\}} \\ q_t^{(s)}k_i^{(s)T}=x_t(W_q^{(s)}W_k^{(s)T})c_i^T</script><p>上面把$W<em>qW_k^T$合并从而存$c_i$代替$k_i$，至于$v_i$则将矩阵吸收进$W_o$即可，这就是理想情况下该方法的优越之处。然而上面是没考虑RoPE的，如果加了RoPE，$W_qR</em>{m-n}W_k$就没法固定了。因此为了保留RoPE，每个注意力头的Q、K新增$d_r$个维度来添加RoPE，即</p>
 <script type="math/tex; mode=display">\{q,k\}_i^{(s)}=[\{x_i,c_i\}W_{\{q,k\}c}^{(s)},x_iW_{\{q,k\}r}^{(s)}R_i]\in\mathcal{R}^{d_k+d_r},\;\\W_{\{q,k\}c}^{(s)}\in\mathcal{R}^{d\times d_k},W_{qr}^{(s)}\in\mathcal{d\times d_r},W_{kr}\in\mathcal{R}^{d\times d_r}</script><p>新增的$d_r=d_k/2=64$只有K Cache。此外为了减少参数量和梯度，Q也先经过一步低秩投影，即</p>
 <script type="math/tex; mode=display">c_i'=x_iW_{c'}\in\mathcal{R}^{d_{c'}},W_{c'}\in\mathcal{d\times d_{c'}}</script><p>后面的Q投影矩阵也改为C’投影矩阵，$d_{c’}=1536$。可以发现与MHA相比只是多了一步低秩投影以及只在部分新增的维度加RoPE，虽然增加了计算量，但显著减少了KV Cache，因此推理速度提升效果明显。此外，由于存的是$c_i$而非投影后的KV矩阵，增加注意力头的数量$h$并不会增加KV Cache，因此DeepSeek-V2的$h$大胆地设为128、一般开源模型的3倍。</p>
 <p>总的来说MLA相当于GQA的一种变换一般化版本，整条路径是朝着性能尽量不变、KV Cache越来越少的方向走的。</p>
@@ -813,12 +815,6 @@
         </li>
         
         <li class="categories-list-item">
-          <a href="/categories/MeshLab/">
-            MeshLab (1)
-          </a>
-        </li>
-        
-        <li class="categories-list-item">
           <a href="/categories/%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9/">
             数据压缩 (3)
           </a>
@@ -827,6 +823,12 @@
         <li class="categories-list-item">
           <a href="/categories/%E6%9D%82%E8%B0%88/">
             杂谈 (4)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/MeshLab/">
+            MeshLab (1)
           </a>
         </li>
         

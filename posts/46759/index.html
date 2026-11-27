@@ -19,7 +19,7 @@
   </script>
   <!--latex数学显示公式-->
   <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-  
+
   <meta name="generator" content="Hexo 7.3.0">
 
   
@@ -75,7 +75,7 @@
   <div class="navbar-content">
     <!-- logo -->
     <div class="navbar-logo">
-      <a href="/">
+      <a href="/blog/">
         
           阿毛的小书桌
         
@@ -90,7 +90,9 @@
       </div>
       <ul class="navbar-list">
         
-          <li class="navbar-list-item"><a href="/">首页</a></li>
+          <li class="navbar-list-item"><a href="/blog/">博客</a></li>
+        
+          <li class="navbar-list-item"><a href="/">个人主页</a></li>
         
           <li class="navbar-list-item"><a href="/archives">列表</a></li>
         
@@ -127,7 +129,7 @@
           
             <h2 class="last-time">
               <span>最后更新于</span>
-              <time  class="article-updated" datetime="2025-11-24T11:29:44.178Z" itemprop="dateUpdated">2025-11-24</time>
+              <time  class="article-updated" datetime="2025-11-24T11:29:44.000Z" itemprop="dateUpdated">2025-11-24</time>
             </h2>
           
           
@@ -193,7 +195,7 @@
     </figure>
   
 <p>首先我们需要最大化自己的收益，即树根节点，从而需要在各种情况即第一层子节点中选择，而第一层子节点一般是对手的决策。但理想情况下，对手会选择最大化他的收益、即最小化我们的收益的决策。从而以上分析可以写为：</p>
-<script type="math/tex; mode=display">V_0=\max\limits_{a_0}\min\limits_{a_{-0}}(a_0, a_{-0})</script><p>其中$a_0$是我们第一层决策，$a_{-0}$是对手的第一层决策。</p>
+<script type="math/tex; mode=display">V_0=\max\limits_{a_0}\min\limits_{a_{-0}}(a_0, a_{-0})</script><p>其中$a<em>0$是我们第一层决策，$a</em>{-0}$是对手的第一层决策。</p>
 <p>Minimax算法就是考虑自己和对手的每一层决策，在所有可能中选择最大化己方收益。可以直观地用递归算法表示：</p>
 <figure class="highlight crmsh"><figcaption><span>python</span></figcaption><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs crmsh">function minimax(<span class="hljs-keyword">node</span><span class="hljs-title">, depth</span>, maximizingPlayer) is<br>    if depth = <span class="hljs-number">0</span> <span class="hljs-keyword">or</span> <span class="hljs-keyword">node</span> <span class="hljs-title">is</span> a terminal <span class="hljs-keyword">node</span> <span class="hljs-title">then</span><br>        return the heuristic value of <span class="hljs-keyword">node</span><br>    <span class="hljs-title">if</span> maximizingPlayer then<br>        value := −∞<br>        for each child of <span class="hljs-keyword">node</span> <span class="hljs-title">do</span><br>            value := max(value, minimax(child, depth − <span class="hljs-number">1</span>, <span class="hljs-literal">FALSE</span>))<br>        return value<br>    else (* minimizing player *)<br>        value := +∞<br>        for each child of <span class="hljs-keyword">node</span> <span class="hljs-title">do</span><br>            value := min(value, minimax(child, depth − <span class="hljs-number">1</span>, <span class="hljs-literal">TRUE</span>))<br>        return value<br></code></pre></td></tr></table></figure>
 <p>在此基础上，我们还可启发式地引入<strong>Alpha-Beta剪枝</strong>。其想法是考虑某个需要最大化收益的节点时，其某些子节点的值已经比考虑过的子节点的结果要小，我们可以放心地不去考虑这些已经比较小的子节点的子树，最小化收益节点同理。例如以下树：</p>
@@ -418,7 +420,7 @@
   
 <p>描述所有联合变量情况的表太过庞大，其中许多关系并非必要，这也使得贝叶斯网络过于庞大。我们利用<strong>条件独立</strong>（Conditional Independence）削减网络规模。</p>
 <div class="admonition note"><p class="admonition-title">条件独立
-</p><p>如是否下雨、是否交通拥堵和是否打伞三个二元随机变量，虽然下雨大概率导致交通拥堵和打伞，但是有了是否下雨这个条件后交通拥堵与打伞间没有必然联系，因而是否交通拥堵和是否打伞关于是否下雨相互条件独立。这种关系比变量间的独立性更容易存在，因为它精细地描述了事物间的因果关系，排除了一些不重要的联系。条件独立用符号表示为：<br>
+</p><p>如是否下雨、是否交通拥堵和是否打伞三个二元随机变量，虽然下雨大概率导致交通拥堵和打伞，但是有了是否下雨这个条件后交通拥堵与打伞间没有必然联系，因而是否交通拥堵和是否打伞关于是否下雨相互条件独立。这种关系比变量间的独立性更容易存在，因为它精细地描述了事物间的因果关系，排除了一些不重要的联系。条件独立用符号表示为：
 $$\forall x,y,z; P(x|y,z)=P(x|z) ; or ; P(x,y|z)=P(x|z)P(y|z)$$</p>
 </div>
 
@@ -475,13 +477,13 @@ $$\forall x,y,z; P(x|y,z)=P(x|z) ; or ; P(x,y|z)=P(x|z)P(y|z)$$</p>
   </p>
 <p>其中Filtering可以看作以现在和过去的先验为条件，当前的状态的条件概率，其公式推导过程如下：</p>
 <script type="math/tex; mode=display">\begin{aligned}P(X_t|e_{1:t}) &=P(X_t|e_t, e_{1:t-1}) \\ &=\alpha P(X_t,e_t|e_{1:t-1}) \\ &=\alpha \sum_{x_{t-1}}P(x_{t-1},X_t,e_t|e_{1:t-1}) \\ &=\alpha \sum_{x_{t-1}}P(x_{t-1}|e_{1:t-1})P(X_t|x_{t-1})P(e_t|X_t) \\ &=\alpha(normalize) \; P(e_t|X_t)(update) \; \sum_{x_{t-1}}P(x_t|x_{t-1})P(x_{t-1}|e_{1:t-1})(predict) \\ &recursively\; computing\; ... \end{aligned}</script><p>时间和空间复杂度为$O(|X|^2), \;|X|$是状态数，通常非常大。</p>
-<p><strong>Particle Filtering</strong>：从状态极多甚至连续的空间中近似查询HMM的方法，其核心思想是。该方法为求$p(x_t|e_{1:t})$，首先随机进行N个采样（或称粒子），接下来在三个步骤间循环：</p>
+<p><strong>Particle Filtering</strong>：从状态极多甚至连续的空间中近似查询HMM的方法，其核心思想是。该方法为求$p(x<em>t|e</em>{1:t})$，首先随机进行N个采样（或称粒子），接下来在三个步骤间循环：</p>
 <ol>
-<li>预测：直接根据状态转移模型生成新粒子，$x_t^{i}~p(x_t|x_{t-1}^i)$。</li>
-<li>权重更新：根据观测调整所有粒子的可信度（初始为1），$\tilde{w}_t^i=w_{t-1}^i\cdot p(e_t|x_t^i)$，再归一化$w_t^i=\tilde{w}_t^i/(\sum_{j=1}^N \tilde{w}_t^j)$。</li>
+<li>预测：直接根据状态转移模型生成新粒子，$x<em>t^{i}~p(x_t|x</em>{t-1}^i)$。</li>
+<li>权重更新：根据观测调整所有粒子的可信度（初始为1），$\tilde{w}<em>t^i=w</em>{t-1}^i\cdot p(e<em>t|x_t^i)$，再归一化$w_t^i=\tilde{w}_t^i/(\sum</em>{j=1}^N \tilde{w}_t^j)$。</li>
 <li>重采样：按照新权重重新采样N个粒子，从而将粒子聚集到权重大的状态，淘汰权重小的状态，解决粒子退化的问题。</li>
 </ol>
-<p>在第二步中更新得到的权重和第三步中重采样的粒子实际在$|X|=N$的空间内近似计算了$p(x_t|e_{1:t})$：</p>
+<p>在第二步中更新得到的权重和第三步中重采样的粒子实际在$|X|=N$的空间内近似计算了$p(x<em>t|e</em>{1:t})$：</p>
 <script type="math/tex; mode=display">p(x_{t}|e_{1:t})\approx \sum\nolimits_{i=1}^N w_t^i\delta(x_t-x_t^i)</script><p>参考PPT：<a target="_blank" rel="noopener" href="https://www.cs.cmu.edu/~15281-f19/lectures/15281_Fa19_Lecture_22_Bayes_Nets_HMMs_inked.pdf">Bayes Nets HMMs</a>, <a target="_blank" rel="noopener" href="https://www.cs.cmu.edu/~15281-f19/lectures/15281_Fa19_Lecture_23_HMMs_and_Particle_Filters_inked.pdf">HMMs and Particle Filters</a></p>
 
       </section>
@@ -824,12 +826,6 @@ $$\forall x,y,z; P(x|y,z)=P(x|z) ; or ; P(x,y|z)=P(x|z)P(y|z)$$</p>
         </li>
         
         <li class="categories-list-item">
-          <a href="/categories/MeshLab/">
-            MeshLab (1)
-          </a>
-        </li>
-        
-        <li class="categories-list-item">
           <a href="/categories/%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9/">
             数据压缩 (3)
           </a>
@@ -838,6 +834,12 @@ $$\forall x,y,z; P(x|y,z)=P(x|z) ; or ; P(x,y|z)=P(x|z)P(y|z)$$</p>
         <li class="categories-list-item">
           <a href="/categories/%E6%9D%82%E8%B0%88/">
             杂谈 (4)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/MeshLab/">
+            MeshLab (1)
           </a>
         </li>
         

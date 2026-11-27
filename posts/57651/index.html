@@ -19,7 +19,7 @@
   </script>
   <!--latex数学显示公式-->
   <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-  
+
   <meta name="generator" content="Hexo 7.3.0">
 
   
@@ -75,7 +75,7 @@
   <div class="navbar-content">
     <!-- logo -->
     <div class="navbar-logo">
-      <a href="/">
+      <a href="/blog/">
         
           阿毛的小书桌
         
@@ -90,7 +90,9 @@
       </div>
       <ul class="navbar-list">
         
-          <li class="navbar-list-item"><a href="/">首页</a></li>
+          <li class="navbar-list-item"><a href="/blog/">博客</a></li>
+        
+          <li class="navbar-list-item"><a href="/">个人主页</a></li>
         
           <li class="navbar-list-item"><a href="/archives">列表</a></li>
         
@@ -127,7 +129,7 @@
           
             <h2 class="last-time">
               <span>最后更新于</span>
-              <time  class="article-updated" datetime="2025-11-28T09:13:58.015Z" itemprop="dateUpdated">2025-11-28</time>
+              <time  class="article-updated" datetime="2025-11-28T09:13:58.000Z" itemprop="dateUpdated">2025-11-28</time>
             </h2>
           
           
@@ -227,7 +229,7 @@
 <li>算符加法：$\hat{F}\psi+\hat{G}\psi=(\hat{F}+\hat{G})\psi$</li>
 <li>算符乘法：满足分配律和结合律，交换律一般不成立，即对易符号$[\hat{F},\hat{G}]\triangleq\hat{F}\hat{G}-\hat{G}\hat{F}\neq0$</li>
 <li>狄拉克符号表示波函数：左矢$\langle x|$、右矢$|x\rangle$、内积$\langle x|y\rangle$、单位基矢$|e_i\rangle$</li>
-<li>克罗内克符号：$\begin{aligned}\delta_{ij} \triangleq \langle e_i|e_j\rangle=\begin{cases}1, \; i=j \\ 0, \; i \neq j\end{cases}\end{aligned}$</li>
+<li>克罗内克符号：$\begin{aligned}\delta_{ij} \triangleq \langle e_i|e_j\rangle=\begin{cases}1, \; i=j \ 0, \; i \neq j\end{cases}\end{aligned}$</li>
 </ol>
 </li>
 <li><strong>线性自厄(厄米)算符</strong>：力学量对应线性厄米算符，厄米算符满足$\langle\hat{A}\rangle=\iiint\psi^<em>\hat{A}\psi dxdydz=实数$，或者$\hat{F}$满足$\iiint\psi^</em>\hat{F}\varphi dxdydz=\iiint(\hat{F}\psi)^*\varphi dxdydz$</li>
@@ -271,7 +273,7 @@
   \sigma_z=\begin{bmatrix} 1 & 0 \\ 0 & -1\end{bmatrix} \\
   &\sigma_i^2=I, \;\; \sigma_x\sigma_y=i\sigma_z
   \end{aligned}</script></li>
-<li>自旋波函数如$\hat{S_z}$的本征态$\chi_1=\begin{bmatrix}1 \\ 0\end{bmatrix}, \; \chi_{-1}=\begin{bmatrix}0 \\ 1\end{bmatrix}$分别对应于自旋方向平行于z轴与反平行的，它们是由$\hat{S_z}\chi=\frac{\hbar}{2}\sigma_z \chi=\frac{\hbar}{2}\chi$计算得到的，我们通常以$\hat{S_z}$为表象计算其他自选波函数</li>
+<li>自旋波函数如$\hat{S<em>z}$的本征态$\chi_1=\begin{bmatrix}1 \ 0\end{bmatrix}, \; \chi</em>{-1}=\begin{bmatrix}0 \ 1\end{bmatrix}$分别对应于自旋方向平行于z轴与反平行的，它们是由$\hat{S_z}\chi=\frac{\hbar}{2}\sigma_z \chi=\frac{\hbar}{2}\chi$计算得到的，我们通常以$\hat{S_z}$为表象计算其他自选波函数</li>
 </ol>
 </li>
 </ol>
@@ -284,7 +286,7 @@
 <li>$\int^{+\infty}_{-\infty} e^{-x^2}=\sqrt{\pi}$</li>
 <li>由$\Psi(x,0)=\sum_i C_i \psi_i(x)$得$\Psi(x,t)=\sum_i C_i \psi_i(x) e^{-iE_i t/\hbar}$，$E_i$为能量本征值，可由定态薛定谔方程计算</li>
 <li>计算$\hat{\sigma}$的点积时可以将其看作$(\hat{\sigma_x}, \hat{\sigma_y}, \hat{\sigma_z})$</li>
-<li>计算$\langle \hat{L_x} \rangle$可以利用已知的本征方程$\hat{L_z}Y_{lm}=m\hbar Y_{lm}$和$[\hat{L_y}, \hat{L_z}]=i\hbar\hat{L_x}$</li>
+<li>计算$\langle \hat{L<em>x} \rangle$可以利用已知的本征方程$\hat{L_z}Y</em>{lm}=m\hbar Y_{lm}$和$[\hat{L_y}, \hat{L_z}]=i\hbar\hat{L_x}$</li>
 </ol>
 <h2 id="第二章-定态问题"><a href="#第二章-定态问题" class="headerlink" title="第二章 定态问题"></a>第二章 定态问题</h2><h3 id="知识2"><a href="#知识2" class="headerlink" title="知识2"></a>知识2</h3><ol>
 <li><strong>一维方势垒</strong>：根据定态薛定谔方程和波函数连续条件，可以解出系数代表粒子入射、透射、反射的概率开根号，如<script type="math/tex">\psi_1=Ae^{ikx}+A'e^{-ikx},x<0;\;\psi_2=Be^{k'x}+B'e^{-k'x},0<x<a;\;\psi_3=Ce^{ikx},x>a</script>，其中$k^2=\frac{2mE}{\hbar^2},k’^2=\frac{2m(V_0-E)}{\hbar^2}$<ol>
@@ -294,8 +296,8 @@
 </ol>
 </li>
 <li><strong>有限深势阱</strong>：根据定态薛定谔方程、波函数及其一阶导数连续条件、波函数标准条件($x\rightarrow \pm \infty,\psi(x)\rightarrow 0$)，势阱宽为$2a$<ol>
-<li>本征函数：$\psi=\begin{cases}A\sin(kx+\delta), &amp;|x|&lt;a \\<br>Be^{-k’x}, &amp;x&gt;a \\ Ce^{k’x}, &amp;x&lt;-a\end{cases}$，$\delta$可能是$\pi$的整数倍或半整数倍，其中半整数倍时$\psi_S$是偶函数，称为偶宇称；整数倍时$\psi_A$是奇函数，称为奇宇称</li>
-<li>能量本征值：$u=ka,v=k’a$，由两式$\begin{cases}u\cot(u+\delta)=-v \\ u^2+v^2=\frac{2mV_0}{\hbar^2}a^2\end{cases}$，分奇偶宇称可以画图得到能级数与$V_0 a^2$的关系</li>
+<li>本征函数：$\psi=\begin{cases}A\sin(kx+\delta), &amp;|x|&lt;a \<br>Be^{-k’x}, &amp;x&gt;a \ Ce^{k’x}, &amp;x&lt;-a\end{cases}$，$\delta$可能是$\pi$的整数倍或半整数倍，其中半整数倍时$\psi_S$是偶函数，称为偶宇称；整数倍时$\psi_A$是奇函数，称为奇宇称</li>
+<li>能量本征值：$u=ka,v=k’a$，由两式$\begin{cases}u\cot(u+\delta)=-v \ u^2+v^2=\frac{2mV_0}{\hbar^2}a^2\end{cases}$，分奇偶宇称可以画图得到能级数与$V_0 a^2$的关系</li>
 <li>无限深势阱：$V_0=\infty$。能量本征值$E_n=\frac{n^2\pi^2\hbar^2}{8ma^2}$，在题中随势阱宽度变化而变化；阱外波函数为0，波函数$\psi_n(x)=\sqrt{\frac{1}{a}}\sin[\frac{n\pi}{2a}(x+a)], \; |x|&lt;a$，在不同题中随势阱对称轴平移</li>
 </ol>
 </li>
@@ -312,7 +314,7 @@
 </ul>
 </li>
 <li><strong>氢原子</strong>：$V(r)=-\frac{Ze^2}{4\pi\epsilon_0 r}$<ol>
-<li><strong>本征函数</strong>：哈密顿算符、角动量平方算符与角动量投影分量算符有共同本征函数$\psi(r,\theta,\phi)=R(r)Y_{lm}(\theta,\phi)=R(r)\Theta(\theta)\Phi(\phi), \; 球谐函数Y_{lm}(\theta, \phi)=N_{lm}P_l^m(\cos\theta)e^{im\phi}$</li>
+<li><strong>本征函数</strong>：哈密顿算符、角动量平方算符与角动量投影分量算符有共同本征函数$\psi(r,\theta,\phi)=R(r)Y<em>{lm}(\theta,\phi)=R(r)\Theta(\theta)\Phi(\phi), \; 球谐函数Y</em>{lm}(\theta, \phi)=N_{lm}P_l^m(\cos\theta)e^{im\phi}$</li>
 <li><strong>电子束缚态</strong>：能量$E<0$时，本征值谱分立；$E>0$，本征值谱连续，电子可以自由运动</li>
 <li><strong>量子数</strong>：三个重要的量子数$(n,l,m_l)$，电子可以表示为形如$nl^{m_l}$，如$1s^2,2p^6$<ul>
 <li>$n$表征能量量子化，$1K,2L,3M,4N,5O,…$(主量子数)，能级公式与玻尔公式相符</li>
@@ -323,16 +325,16 @@
 </li>
 <li><strong>类氢离子</strong>：只有一个电子，相关公式已放进第一章玻尔理论</li>
 <li><strong>电子概率分布</strong>：有径向和角向分布，分别将对方在全定义域积分<ul>
-<li><strong>径向分布</strong>：$W_{nl}dr=r^2 dr\int d\Omega|\psi_{nlm}(r,\theta,\phi)|^2=|R_{nl}(r)|^2 r^2 dr$，可以理解为电子出现在$(r,r+dr)$球壳的概率</li>
-<li><strong>角向分布</strong>：$d\Omega\int |R_{nl}Y_{lm}(\theta,\psi)|^2 r^2 dr=|Y_{lm}(\theta,\phi)|^2 d\Omega=|\Theta(\theta)|^2 d\Omega$</li>
+<li><strong>径向分布</strong>：$W<em>{nl}dr=r^2 dr\int d\Omega|\psi</em>{nlm}(r,\theta,\phi)|^2=|R_{nl}(r)|^2 r^2 dr$，可以理解为电子出现在$(r,r+dr)$球壳的概率</li>
+<li><strong>角向分布</strong>：$d\Omega\int |R<em>{nl}Y</em>{lm}(\theta,\psi)|^2 r^2 dr=|Y_{lm}(\theta,\phi)|^2 d\Omega=|\Theta(\theta)|^2 d\Omega$</li>
 </ul>
 </li>
-<li><strong>泡利不相容原理</strong>：不可能有复数的费米子(自旋为半整数的粒子，整数的叫玻色子)处于同一量子状态，即四个量子数不可能完全相同。由此原子中具有相同主量子数$n$的电子数最多为$N_n=\sum_{l=0}^{n-1}(2l+1)2=2n^2$</li>
+<li><strong>泡利不相容原理</strong>：不可能有复数的费米子(自旋为半整数的粒子，整数的叫玻色子)处于同一量子状态，即四个量子数不可能完全相同。由此原子中具有相同主量子数$n$的电子数最多为$N<em>n=\sum</em>{l=0}^{n-1}(2l+1)2=2n^2$</li>
 </ol>
 </li>
 </ol>
 <h3 id="例题习题2"><a href="#例题习题2" class="headerlink" title="例题习题2"></a>例题习题2</h3><ol>
-<li>假设$\psi_{lm}(r,\theta,\phi)=\psi(r)$，径向概率密度$W_{lm}=\int |\psi(r)|^2d\Omega=4\pi |\psi(r)|^2,\;d\Omega=\sin\theta d\theta d\phi$</li>
+<li>假设$\psi<em>{lm}(r,\theta,\phi)=\psi(r)$，径向概率密度$W</em>{lm}=\int |\psi(r)|^2d\Omega=4\pi |\psi(r)|^2,\;d\Omega=\sin\theta d\theta d\phi$</li>
 <li>$\sum_{n \; odd\; from\; 1\; to\; \infty}\frac{1}{n^2}=\frac{\pi^2}{8}$</li>
 <li>遇到二维各向同性谐振子，可以分离$\psi=\psi(x)\psi(y)$，列两个式子，而$E=E_x+E_y$，它们可以分别有量子数$n_x,n_y$，而能级取决于它们的和</li>
 <li>一维谐振子：$\langle x\rangle=0,\langle x^2\rangle=(n+1/2)\hbar/(\mu\omega),\langle p\rangle=0,\langle p^2\rangle=(n+1/2)\mu\omega\hbar$，故$\Delta x=\sqrt{\langle x^2\rangle-0},\;\Delta p=\sqrt{\langle p^2\rangle - 0}$</li>
@@ -347,8 +349,8 @@
 <li>碱金属原子态：$n^{2s+1}L_j$</li>
 <li>$z$方向分量$J_z=m_j\hbar,\;m=-j,…,j$</li>
 <li>两总角动量相加$\overrightarrow{J’}=\overrightarrow{J_1}+\overrightarrow{J_2}, \; J’^2=j’(j’+1)\hbar^2, \; j=|j_1-j_2|,…,j_1+j_2$</li>
-<li><strong>外磁场B中的原子能级分裂</strong>：$\Delta E=-\overrightarrow{\mu_J}\cdot\overrightarrow{B}=-\mu_{jz}B=m_j g_j \mu_B B, \; m_j=-j,-(j-1),…,j-1,j$，朗德g因子$g=1+\frac{j(j+1)-l(l+1)+s(s+1)}{2j(j+1)}$</li>
-<li><strong>塞曼效应</strong>：外磁场条件下原子两个能级间的跃迁存在多重可能性，$h\upsilon’=(E_2-E_1)+(m_{j2}g_2-m_{j1}g_1)\mu_BB,\;\tilde{\upsilon}’-\tilde{\upsilon}=\frac{1}{\lambda’}-\frac{1}{\lambda}=(m_{j2}g_2-m_{j1}g_1)L,\; L=\frac{\mu_B B}{hc}=\frac{eB}{4\pi m_ec}$。似乎能理解了，塞曼效应现象的原因来自电子能级跃迁和电子自旋，其中，正常塞曼效应总自旋为0，只有电子跃迁会影响谱线，即j不跃迁、+1、-1三条线；反常塞曼效应总自旋不为0，自旋方向也会影响谱线，即新增乘2<ul>
+<li><strong>外磁场B中的原子能级分裂</strong>：$\Delta E=-\overrightarrow{\mu<em>J}\cdot\overrightarrow{B}=-\mu</em>{jz}B=m_j g_j \mu_B B, \; m_j=-j,-(j-1),…,j-1,j$，朗德g因子$g=1+\frac{j(j+1)-l(l+1)+s(s+1)}{2j(j+1)}$</li>
+<li><strong>塞曼效应</strong>：外磁场条件下原子两个能级间的跃迁存在多重可能性，$h\upsilon’=(E<em>2-E_1)+(m</em>{j2}g<em>2-m</em>{j1}g<em>1)\mu_BB,\;\tilde{\upsilon}’-\tilde{\upsilon}=\frac{1}{\lambda’}-\frac{1}{\lambda}=(m</em>{j2}g<em>2-m</em>{j1}g_1)L,\; L=\frac{\mu_B B}{hc}=\frac{eB}{4\pi m_ec}$。似乎能理解了，塞曼效应现象的原因来自电子能级跃迁和电子自旋，其中，正常塞曼效应总自旋为0，只有电子跃迁会影响谱线，即j不跃迁、+1、-1三条线；反常塞曼效应总自旋不为0，自旋方向也会影响谱线，即新增乘2<ul>
 <li>正常：单态谱线在外磁场中的三分裂，体系总自旋为0，$g_2=g_1=1$，$h\upsilon’=(E_2-E_1)+\Delta m_j\mu_BB,\;,\Delta m_j=0,\pm 1$，三条谱线</li>
 <li>反常：非单态谱线在外磁场中的四分裂或六分裂，体系总自旋不为0，偶数条谱线</li>
 </ul>
@@ -733,12 +735,6 @@
         </li>
         
         <li class="categories-list-item">
-          <a href="/categories/MeshLab/">
-            MeshLab (1)
-          </a>
-        </li>
-        
-        <li class="categories-list-item">
           <a href="/categories/%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9/">
             数据压缩 (3)
           </a>
@@ -747,6 +743,12 @@
         <li class="categories-list-item">
           <a href="/categories/%E6%9D%82%E8%B0%88/">
             杂谈 (4)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/MeshLab/">
+            MeshLab (1)
           </a>
         </li>
         

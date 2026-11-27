@@ -19,7 +19,7 @@
   </script>
   <!--latex数学显示公式-->
   <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-  
+
   <meta name="generator" content="Hexo 7.3.0">
 
   
@@ -75,7 +75,7 @@
   <div class="navbar-content">
     <!-- logo -->
     <div class="navbar-logo">
-      <a href="/">
+      <a href="/blog/">
         
           阿毛的小书桌
         
@@ -90,7 +90,9 @@
       </div>
       <ul class="navbar-list">
         
-          <li class="navbar-list-item"><a href="/">首页</a></li>
+          <li class="navbar-list-item"><a href="/blog/">博客</a></li>
+        
+          <li class="navbar-list-item"><a href="/">个人主页</a></li>
         
           <li class="navbar-list-item"><a href="/archives">列表</a></li>
         
@@ -127,7 +129,7 @@
           
             <h2 class="last-time">
               <span>最后更新于</span>
-              <time  class="article-updated" datetime="2026-01-05T10:06:05.923Z" itemprop="dateUpdated">2026-01-05</time>
+              <time  class="article-updated" datetime="2026-01-05T10:06:05.000Z" itemprop="dateUpdated">2026-01-05</time>
             </h2>
           
           
@@ -353,7 +355,7 @@
 <li>Minimum Vertex Cover：<ol>
 <li>Vertex Cover：$S\subseteq V$且$S$有所有边的至少一端。</li>
 <li>IP形式：<script type="math/tex; mode=display">\begin{aligned}minimize\; &\sum\limits_{v\in V}x_v \\ subject\; to\; &x_u+x_v\geq 1 \\ &x_v\in \{0,1\}\end{aligned}</script></li>
-<li>Relaxation to LP：$x_v\in {0,1}\rightarrow 0\leq x_v\leq 1$，而$OPT(IP)\geq OPT(LP)$，解LP问题，返回$S={v|x_v^<em>\geq\frac{1}{2}}$。该算法近似为2，因为$OPT=OPT(LP)=\sum\limits_{v\in V}x_v^</em>=\sum\limits_{v:x_v^<em>&lt;1/2}x_v^</em>+\sum\limits_{v:x_v^<em>\geq 1/2}x_v^</em>\geq 0 + \sum\limits_{v:x_v^*\geq 1/2}\frac{1}{2}=\frac{1}{2}\cdot |S|=OPT(IP)$</li>
+<li>Relaxation to LP：$x<em>v\in {0,1}\rightarrow 0\leq x_v\leq 1$，而$OPT(IP)\geq OPT(LP)$，解LP问题，返回$S={v|x_v^*\geq\frac{1}{2}}$。该算法近似为2，因为$OPT=OPT(LP)=\sum\limits</em>{v\in V}x<em>v^*=\sum\limits</em>{v:x<em>v^<em>&lt;1/2}x_v^</em>+\sum\limits</em>{v:x<em>v^<em>\geq 1/2}x_v^</em>\geq 0 + \sum\limits</em>{v:x_v^*\geq 1/2}\frac{1}{2}=\frac{1}{2}\cdot |S|=OPT(IP)$</li>
 <li>对偶问题类似最大二元匹配：Ranking Algorithm，赋予A中所有节点一个0到1间的排序值，B中所有节点greedily选择有最小排序值的相邻节点匹配。期望$E(ALG)\geq (1-1/e)OPT$。</li>
 </ol>
 </li>
@@ -825,12 +827,6 @@
         </li>
         
         <li class="categories-list-item">
-          <a href="/categories/MeshLab/">
-            MeshLab (1)
-          </a>
-        </li>
-        
-        <li class="categories-list-item">
           <a href="/categories/%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9/">
             数据压缩 (3)
           </a>
@@ -839,6 +835,12 @@
         <li class="categories-list-item">
           <a href="/categories/%E6%9D%82%E8%B0%88/">
             杂谈 (4)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/MeshLab/">
+            MeshLab (1)
           </a>
         </li>
         

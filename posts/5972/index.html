@@ -19,7 +19,7 @@
   </script>
   <!--latex数学显示公式-->
   <script type="text/javascript" src="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-  
+
   <meta name="generator" content="Hexo 7.3.0">
 
   
@@ -75,7 +75,7 @@
   <div class="navbar-content">
     <!-- logo -->
     <div class="navbar-logo">
-      <a href="/">
+      <a href="/blog/">
         
           阿毛的小书桌
         
@@ -90,7 +90,9 @@
       </div>
       <ul class="navbar-list">
         
-          <li class="navbar-list-item"><a href="/">首页</a></li>
+          <li class="navbar-list-item"><a href="/blog/">博客</a></li>
+        
+          <li class="navbar-list-item"><a href="/">个人主页</a></li>
         
           <li class="navbar-list-item"><a href="/archives">列表</a></li>
         
@@ -173,7 +175,7 @@
 <li><p>平面线：$ax+by+c=0$，$\boldsymbol{l}=(a,b,c)^T$-线的向量表示，张成2D射影空间$\mathbb{P}^2$</p>
 <ul>
 <li><p>点在线上$(x,y,1)(a,b,c)^T=(x,y,1)\boldsymbol{l}=0$，点有齐次表示$\boldsymbol{x}=(x_1,x_2,x_3)^T\in \mathbb{P}^2$。点的自由度为2，只有前两位有意义。齐次坐标使得非线性映射可以用矩阵表示，以及很好表示无穷远点和线。</p>
-<blockquote><p>$\begin{aligned}\boldsymbol{u}&amp;=(u_1,u_2,u_3)^T,\boldsymbol{v}=(v_1,v_2,v_3)^T \\<br>\boldsymbol{u}\times \boldsymbol{v}&amp;=(u_1\boldsymbol{i}+u_2\boldsymbol{j}+u_3\boldsymbol{k})\times(v_1\boldsymbol{i}+v_2\boldsymbol{j}+v_3\boldsymbol{k}) \\ &amp;=(u_2v_3-u_3v_2)\boldsymbol{i}+(u_3v_1-u_1v_3)\boldsymbol{j}+(u_1v_2-u_2v_1)\boldsymbol{k}<br>\end{aligned}$</p>
+<blockquote><p>$\begin{aligned}\boldsymbol{u}&amp;=(u_1,u_2,u_3)^T,\boldsymbol{v}=(v_1,v_2,v_3)^T \<br>\boldsymbol{u}\times \boldsymbol{v}&amp;=(u_1\boldsymbol{i}+u_2\boldsymbol{j}+u_3\boldsymbol{k})\times(v_1\boldsymbol{i}+v_2\boldsymbol{j}+v_3\boldsymbol{k}) \ &amp;=(u_2v_3-u_3v_2)\boldsymbol{i}+(u_3v_1-u_1v_3)\boldsymbol{j}+(u_1v_2-u_2v_1)\boldsymbol{k}<br>\end{aligned}$</p>
 <footer><strong>三维向量的叉积</strong></footer></blockquote>
 </li>
 <li><p>两条线的交点$\boldsymbol{x}=\boldsymbol{l}\times\boldsymbol{l}’$。</p>
@@ -239,7 +241,7 @@
 <li>求解射影变换H的最小配置解需要2张变换图像的4组对应点。</li>
 <li><p>直接线性变换算法（DLT）：</p>
 <ul>
-<li>为规避变换前后点的尺度问题，方程表达为$x_i’\times Hx_i=0\rightarrow A_ih=0\; A_i$为$2\times 9$或$3\times 9$矩阵。其中$h=(H_{11},H_{12},H_{13},…,H_{33})$，由于可以将$H_{33}$标准化为1，或者引入尺度约束$||h||=1$，我们只需要4对二维点8个方程进行求解（最小配置解）。</li>
+<li>为规避变换前后点的尺度问题，方程表达为$x<em>i’\times Hx_i=0\rightarrow A_ih=0\; A_i$为$2\times 9$或$3\times 9$矩阵。其中$h=(H</em>{11},H<em>{12},H</em>{13},…,H<em>{33})$，由于可以将$H</em>{33}$标准化为1，或者引入尺度约束$||h||=1$，我们只需要4对二维点8个方程进行求解（最小配置解）。</li>
 <li>超定解：点对大于4时，可以解优化问题$min||Ah||\;subject\;to\;||h||=1$。</li>
 <li><p>算法：计算每对点的矩阵$A_i$，将每个$2\times 9$矩阵组合成一个$2n\times 9$的矩阵$A$。对$A$进行奇异值分解，<strong>最小奇异值对应的单位特征向量就是我们需要的解</strong>。</p>
 <blockquote><p>设$M$为m行n列矩阵，其奇异值分解为<script type="math/tex">M=U\Sigma V^*</script>，其中$U$为m行m列幺正矩阵（其共轭转置等于其逆），$\Sigma$是m行n列非负实数对角矩阵，$V$为n行n列幺正矩阵（<script type="math/tex">V^*</script>为其共轭转置）。奇异值$sigma$满足<script type="math/tex">Mv=\sigma u\; \& \; M^*u=\sigma v</script>，u是$\sigma$的m维单位向量（左奇异向量），v为n维归一化的右奇异向量。$\Sigma$对角线上是M的奇异值，而$U、V$的列分别是左、右奇异向量，同时也分别是<script type="math/tex">MM^*、M^*M</script>的特征向量。</p>
@@ -360,12 +362,12 @@
 <ul>
 <li>基本矩阵F<ul>
 <li>描述：F表示对极几何中点与对极线的对应，即上图中$x\xrightarrow{F} l’$。</li>
-<li>几何推导：如上图，假设在相机坐标系下，有转换关系$x’=H_{\pi}x$，故对极线与对极点则有$l’=e’\times x’=[e’]_{\times} H_{\pi} x=Fx$，$F=[e’]_{\times}H_{\pi}=e’\times H_{\pi}$即基本矩阵。<blockquote>
+<li>几何推导：如上图，假设在相机坐标系下，有转换关系$x’=H<em>{\pi}x$，故对极线与对极点则有$l’=e’\times x’=[e’]</em>{\times} H<em>{\pi} x=Fx$，$F=[e’]</em>{\times}H<em>{\pi}=e’\times H</em>{\pi}$即基本矩阵。<blockquote>
 <p>$[e’]_{\times}$定义为形如</p>
 <script type="math/tex; mode=display">\begin{bmatrix}0 &-e_3 &e_2 \\ e_3 &0 &-e_1 \\ -e_2 &e_1 &0\end{bmatrix}</script><p>的负对称矩阵，与它相乘相当于与e’叉乘(<em>Multiple view geometry in cv P581</em>)</p>
 </blockquote>
 </li>
-<li>代数推导：$F=[e’]_{\times}P’P^+$，$P^+$是P的伪逆矩阵。假设已知原点在左边相机中心$P=K[I|0],\;P’=K’[R|t]$，则$P^+=\begin{bmatrix}[K^{-1} \\ 0]\end{bmatrix}\; C=(0^T,\; 1)^T$，有<script type="math/tex; mode=display">F=[P'C]_{\times}P'P^+=[K't]_{\times}K'RK^{-1}=K'^{-T}[t]_{\times}RK^{-1}</script></li>
+<li>代数推导：$F=[e’]_{\times}P’P^+$，$P^+$是P的伪逆矩阵。假设已知原点在左边相机中心$P=K[I|0],\;P’=K’[R|t]$，则$P^+=\begin{bmatrix}[K^{-1} \ 0]\end{bmatrix}\; C=(0^T,\; 1)^T$，有<script type="math/tex; mode=display">F=[P'C]_{\times}P'P^+=[K't]_{\times}K'RK^{-1}=K'^{-T}[t]_{\times}RK^{-1}</script></li>
 <li>性质：<ol>
 <li>3乘3矩阵，由于$[e’]_{\times}$秩为2，故秩为2，7个自由度。</li>
 <li>$l=F^Tx’$</li>
@@ -376,7 +378,7 @@
 </ul>
 </li>
 <li>本质矩阵E<ul>
-<li>推导：当K已知时，归一化坐标$\hat{x}=K^{-1}x=K^{-1}PX=[R|t]X$。当世界坐标系零点在左相机中心时，归一化相机矩阵$P=[I|0],\; P’=[R|t]$。则该系统的基础矩阵为$E=[t]_{\times}R=R[R^Tt]_{\times}$，又称为本质矩阵。</li>
+<li>推导：当K已知时，归一化坐标$\hat{x}=K^{-1}x=K^{-1}PX=[R|t]X$。当世界坐标系零点在左相机中心时，归一化相机矩阵$P=[I|0],\; P’=[R|t]$。则该系统的基础矩阵为$E=[t]<em>{\times}R=R[R^Tt]</em>{\times}$，又称为本质矩阵。</li>
 <li>性质：<ol>
 <li>3乘3矩阵，秩为2，5个自由度</li>
 <li>$E=K’^TFK$</li>
@@ -396,8 +398,8 @@
 </li>
 <li>前面全已知，计算对应空间点X<ol>
 <li>三角定位：x’与x存在测量误差，因此图像点不满足摄像机投影方程和对极约束，反向射线不会交于一点。</li>
-<li>直接线性法：$\begin{bmatrix}x\times (PX) \\ x’ \times (P’X)\end{bmatrix}=\begin{bmatrix}xp^3-p^1 \\ yp^3-xp^2 \\ x’p’^3-p’^1 \\ y’p’^3-p’^2\end{bmatrix}X=0$，接着用SVD解。</li>
-<li>光束法（Bundle adjustment）：$Q(a_i,b_j)$是点i在图片j上的预测投影点，d计量其与真实点的欧氏距离。$v_{ij}$表示点i在j上是否能被看到，$a_j$表示相机参数，$b_i$表示点坐标<script type="math/tex; mode=display">\min_{a_j,b_i}\sum\nolimits^n_{i=1}\sum\nolimits^m_{j=1}v_{ij}d(Q(a_j,b_i),x_{ij})^2</script></li>
+<li>直接线性法：$\begin{bmatrix}x\times (PX) \ x’ \times (P’X)\end{bmatrix}=\begin{bmatrix}xp^3-p^1 \ yp^3-xp^2 \ x’p’^3-p’^1 \ y’p’^3-p’^2\end{bmatrix}X=0$，接着用SVD解。</li>
+<li>光束法（Bundle adjustment）：$Q(a<em>i,b_j)$是点i在图片j上的预测投影点，d计量其与真实点的欧氏距离。$v</em>{ij}$表示点i在j上是否能被看到，$a_j$表示相机参数，$b_i$表示点坐标<script type="math/tex; mode=display">\min_{a_j,b_i}\sum\nolimits^n_{i=1}\sum\nolimits^m_{j=1}v_{ij}d(Q(a_j,b_i),x_{ij})^2</script></li>
 </ol>
 </li>
 </ol>
@@ -424,7 +426,7 @@
 <li>目的：使光轴平行，且图像平面平行于基线，此时对极线就是图像的一行。需要求出两个图像重投影的单应变换。</li>
 <li>步骤：将图像2的对极点映射到水平方向的无穷远点(1,0,0)（对应于两图像平面平行）得到变换H’，再用最小二乘法求解图像1的变换H，最终用变换矩阵重采样。<ul>
 <li>H’求法：<script type="math/tex">\begin{aligned}H'=T_1T_2T_3 ,\; &T_1=\begin{bmatrix}1 &0 &-\delta_x \\ 0 &1 &-\delta_y \\ 0 &0 &1\end{bmatrix} \\ \theta=\arctan2[e_y,e_x],\; &T_2=\begin{bmatrix}\cos(-\theta) &-\sin(-\theta) &0 \\ \sin(-\theta) &\cos(-\theta) &0 \\ 0 &0 &1\end{bmatrix} \\ &T_3=\begin{bmatrix}1 &0 &0 \\ 0 &1 &0 \\ -1/e_x &0 &1\end{bmatrix}\end{aligned}</script></li>
-<li>H求法：当H与H’相匹配时，由基础矩阵$F=[e’]_{\times}M$，H需要满足<script type="math/tex">H=(I+H'e'a^T)H'M</script><br>式中$H’e’=(1,0,0)^T$，则$H_A=\begin{bmatrix}a &amp;b &amp;c \\ 0 &amp;1 &amp;0 \\ 0 &amp;0 &amp;1\end{bmatrix},\; H=H_AH’M$</li>
+<li>H求法：当H与H’相匹配时，由基础矩阵$F=[e’]_{\times}M$，H需要满足<script type="math/tex">H=(I+H'e'a^T)H'M</script><br>式中$H’e’=(1,0,0)^T$，则$H_A=\begin{bmatrix}a &amp;b &amp;c \ 0 &amp;1 &amp;0 \ 0 &amp;0 &amp;1\end{bmatrix},\; H=H_AH’M$</li>
 <li>最小化视差：$\min_{a,b,c}\sum\nolimits_i d(Hx_i, H’x_i’)^2$</li>
 </ul>
 </li>
@@ -506,7 +508,7 @@
 </li>
 <li>角点检测：滑动窗口，包含角点的滑窗向任何方向移动都会引起灰度值的显著改变。<ol>
 <li>Harris方法：偏移量带来的改变由下式表示<ul>
-<li>理论：<script type="math/tex; mode=display">E(u,v)=\sum\nolimits_{x,y}w(x,y)(I(x+u,y+v)-I(x,y))^2</script> $w(x,y)$窗口函数使用高斯函数来平滑图像。Taylor展开得到<script type="math/tex; mode=display">\begin{aligned}E(u,v)&\approx\sum\nolimits_{x,y}w(x,y) [uI_x+vI_y]^2\\ &=(u,v)\sum\nolimits_{x,y}w(x,y)\begin{bmatrix}I_x^2 &I_xI_y \\ I_yI_x &I_y^2\end{bmatrix}(u,v)^T\end{aligned}</script> 令$M=\sum\nolimits_{x,y}w(x,y)\begin{bmatrix}I_x^2 &amp;I_xI_y \\ I_yI_x &amp;I_y^2\end{bmatrix}$，称为结构张量，它的两个特征值指示了两个方向的灰度变化情况，一个较大说明有边，两个都大说明有角点。 
+<li>理论：<script type="math/tex; mode=display">E(u,v)=\sum\nolimits_{x,y}w(x,y)(I(x+u,y+v)-I(x,y))^2</script> $w(x,y)$窗口函数使用高斯函数来平滑图像。Taylor展开得到<script type="math/tex; mode=display">\begin{aligned}E(u,v)&\approx\sum\nolimits_{x,y}w(x,y) [uI_x+vI_y]^2\\ &=(u,v)\sum\nolimits_{x,y}w(x,y)\begin{bmatrix}I_x^2 &I_xI_y \\ I_yI_x &I_y^2\end{bmatrix}(u,v)^T\end{aligned}</script> 令$M=\sum\nolimits_{x,y}w(x,y)\begin{bmatrix}I_x^2 &amp;I_xI_y \ I_yI_x &amp;I_y^2\end{bmatrix}$，称为结构张量，它的两个特征值指示了两个方向的灰度变化情况，一个较大说明有边，两个都大说明有角点。 
     <figure class="figure-image">
       <img src="/images/2025/cv_sjtu/4-2.png" alt="" loading="lazy" />
       <figcaption></figcaption>
@@ -706,7 +708,7 @@
       <figcaption></figcaption>
     </figure>
   </li>
-<li>对曲线内部所有点，求累积得分（vote）：建立一个二维得分表$A(a)$，遍历每个边缘点$x$。以$x_0$和它的梯度方向$\Phi_0$为例，根据R表得到该方向对应的向量$r_{01},r_{02},…$，计算得分点$a_{01}=x_0+r_{01},a_{02}=x_0+r_{02},…$，并为得分点们在得分表中加分。加分可以是常量，可以是关于$x$的函数，也可以是梯度相关的函数等，有不同规则。</li>
+<li>对曲线内部所有点，求累积得分（vote）：建立一个二维得分表$A(a)$，遍历每个边缘点$x$。以$x<em>0$和它的梯度方向$\Phi_0$为例，根据R表得到该方向对应的向量$r</em>{01},r<em>{02},…$，计算得分点$a</em>{01}=x<em>0+r</em>{01},a<em>{02}=x_0+r</em>{02},…$，并为得分点们在得分表中加分。加分可以是常量，可以是关于$x$的函数，也可以是梯度相关的函数等，有不同规则。</li>
 <li>最后得分最高的参考点就是代表曲线的点。</li>
 </ul>
 </li>
@@ -754,7 +756,7 @@
 <p><strong>可变轮廓</strong>：用可变边界调整目标轮廓，优点是很容易接近高梯度位置、并且可以随物体变化而变化。</p>
 <ul>
 <li>轮廓表示：一组离散的节点，每次迭代可调整每个节点的位置</li>
-<li>能量函数：外部能量函数寻找边缘，如梯度，<script type="math/tex; mode=display">E_{external}(v)=-(|G_x(v)|^2+|G_y(v)|^2)</script>  内部能量函数约束轮廓形状，如弹性与曲率，s为节点序号<script type="math/tex; mode=display">E_{internal}(v(s))=\alpha|\frac{dv}{ds}|^2+\beta|\frac{d^2v}{d^2s}|^2</script>  总能量函数即两者的比例和$E_{total}=E_{internal}+\gamma E_{external}$，通过$\alpha,\;\beta,\;\gamma$可调整轮廓效果。</li>
+<li>能量函数：外部能量函数寻找边缘，如梯度，<script type="math/tex; mode=display">E_{external}(v)=-(|G_x(v)|^2+|G_y(v)|^2)</script>  内部能量函数约束轮廓形状，如弹性与曲率，s为节点序号<script type="math/tex; mode=display">E_{internal}(v(s))=\alpha|\frac{dv}{ds}|^2+\beta|\frac{d^2v}{d^2s}|^2</script>  总能量函数即两者的比例和$E<em>{total}=E</em>{internal}+\gamma E_{external}$，通过$\alpha,\;\beta,\;\gamma$可调整轮廓效果。</li>
 <li>轮廓调整：可以贪心地让每个节点移动到最佳近邻，也可以动态规划</li>
 </ul>
 <p><strong>深度学习方法：</strong></p>
@@ -1146,12 +1148,6 @@
         </li>
         
         <li class="categories-list-item">
-          <a href="/categories/MeshLab/">
-            MeshLab (1)
-          </a>
-        </li>
-        
-        <li class="categories-list-item">
           <a href="/categories/%E6%95%B0%E6%8D%AE%E5%8E%8B%E7%BC%A9/">
             数据压缩 (3)
           </a>
@@ -1160,6 +1156,12 @@
         <li class="categories-list-item">
           <a href="/categories/%E6%9D%82%E8%B0%88/">
             杂谈 (4)
+          </a>
+        </li>
+        
+        <li class="categories-list-item">
+          <a href="/categories/MeshLab/">
+            MeshLab (1)
           </a>
         </li>
         
