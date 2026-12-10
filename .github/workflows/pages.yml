@@ -11,6 +11,7 @@ concurrency:
 
 jobs:
   package:
+    if: github.repository == 'AmaoLearning/AmaoLearning.github.io'
     runs-on: ubuntu-latest
     permissions:
       contents: read
